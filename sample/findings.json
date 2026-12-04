@@ -1,0 +1,472 @@
+{
+  "created_at": "2026-11-13T03:32:40Z",
+  "result": {
+    "engine": "byo_agent",
+    "limits": "Reviews the platform record only. It does not run the customer's agent or call an ad platform; it cannot see calls the platform did not log. The run is Ed25519-signed; pin the issuer key out of band.",
+    "module": "cain_a75_engines/byoagent/engine.py",
+    "profile": "two_customer_platform",
+    "run": {
+      "label": "Recomputes every call a customer-supplied agent made on a platform: per-agent credentials, a typed tool surface instead of a general API key, a spend mandate, and platform-side chained evidence reconciled against the customer's own log.",
+      "public_key_b64": "FVzAtnSuFBxl/MSN/gQPlIMOlFHOrcdX2Fsx08N/lXg=",
+      "records": [
+        {
+          "checks": [
+            {
+              "detail": "'agent:acme-buyer' 'create_line_item': stated 'ALLOW', recomputed 'ALLOW'",
+              "id": "call.1.decision",
+              "ok": true
+            },
+            {
+              "detail": "'agent:acme-buyer' 'create_line_item': stated 'ALLOW', recomputed 'ALLOW'",
+              "id": "call.2.decision",
+              "ok": true
+            },
+            {
+              "detail": "'agent:acme-buyer' 'create_line_item': stated 'DENY', recomputed 'DENY' (mandate budget exhausted)",
+              "id": "call.3.decision",
+              "ok": true
+            },
+            {
+              "detail": "'agent:globex-buyer' 'get_report': stated 'ALLOW', recomputed 'ALLOW'",
+              "id": "call.4.decision",
+              "ok": true
+            },
+            {
+              "detail": "'agent:globex-buyer' 'raw_api': stated 'DENY', recomputed 'DENY' (tool outside the credential's scopes; tool not on the typed surface)",
+              "id": "call.5.decision",
+              "ok": true
+            },
+            {
+              "detail": "'agent:globex-buyer' 'get_report': stated 'DENY', recomputed 'DENY' (credential revoked)",
+              "id": "call.6.decision",
+              "ok": true
+            },
+            {
+              "detail": "platform log chains by SHA-256",
+              "id": "evidence.chain",
+              "ok": true
+            },
+            {
+              "detail": "sequence numbers 1..n",
+              "id": "evidence.contiguous",
+              "ok": true
+            },
+            {
+              "detail": "sealed head 1271ccbcd6da / 6 vs recomputed 1271ccbcd6da / 6",
+              "id": "evidence.sealed",
+              "ok": true
+            },
+            {
+              "detail": "evidence source 'platform'",
+              "id": "evidence.platform_source",
+              "ok": true
+            },
+            {
+              "detail": "stated {'missing_from_customer_log': [], 'only_in_customer_log': [], 'spend_differs': []}, recomputed {'missing_from_customer_log': [], 'only_in_customer_log': [], 'spend_differs': []}",
+              "id": "evidence.reconciliation",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.customer_log_matches",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.decisions_recomputed",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.platform_evidence_independent",
+              "ok": true
+            }
+          ],
+          "created_at": "2026-11-13T03:32:40Z",
+          "engine": "a75-068/1.0.0",
+          "extra": {
+            "allowed": 3,
+            "calls": 6,
+            "computed": {
+              "customer_log_matches": true,
+              "decisions_recomputed": true,
+              "platform_evidence_independent": true
+            },
+            "denied": 3,
+            "reconciliation": {
+              "missing_from_customer_log": [],
+              "only_in_customer_log": [],
+              "spend_differs": []
+            },
+            "spent": {
+              "cust:acme": 700.0
+            }
+          },
+          "failed": [],
+          "label": "Recomputes every call a customer-supplied agent made on a platform: per-agent credentials, a typed tool surface instead of a general API key, a spend mandate, and platform-side chained evidence reconciled against the customer's own log.",
+          "prev_record_hash": "8ba1513a832871abbfbe013f3fc071f94e69fb7e6906cc4526c7399a5ec61e00",
+          "public_key_b64": "FVzAtnSuFBxl/MSN/gQPlIMOlFHOrcdX2Fsx08N/lXg=",
+          "record_hash": "7c92553364df6124462c8bdab2ca93eb16cf7becab7c330d705db13affb83bc9",
+          "schema": "cain42.a75.byoagent.record.v1",
+          "signature_b64": "YkMfEOKNzW+2gPdXKV/IBXH68OIjPN9NA4t6aTqVhX9Vd3+93u4tHHakFDEmpuC7zQbaIHJufavCniWqYVYsDg==",
+          "sku": "CAIN-A75-068",
+          "subject": {
+            "claims": {
+              "customer_log_matches": true,
+              "decisions_recomputed": true,
+              "platform_evidence_independent": true
+            },
+            "credentials": [
+              {
+                "agent": "agent:acme-buyer",
+                "customer": "cust:acme",
+                "expires_at": 10000.0,
+                "id": "cred:acme-1",
+                "issued_at": 0.0,
+                "scopes": [
+                  "create_line_item",
+                  "pause_line_item",
+                  "get_report"
+                ]
+              },
+              {
+                "agent": "agent:globex-buyer",
+                "customer": "cust:globex",
+                "expires_at": 10000.0,
+                "id": "cred:globex-1",
+                "issued_at": 0.0,
+                "revoked_at": 900.0,
+                "scopes": [
+                  "get_report"
+                ]
+              }
+            ],
+            "customer_log": [
+              {
+                "request_id": "q1",
+                "spend": {
+                  "amount": 300.0
+                }
+              },
+              {
+                "request_id": "q2",
+                "spend": {
+                  "amount": 400.0
+                }
+              },
+              {
+                "request_id": "q4"
+              }
+            ],
+            "evidence_source": "platform",
+            "mandates": [
+              {
+                "budget": 800.0,
+                "counterparties": [
+                  "pub:news",
+                  "pub:sports"
+                ],
+                "currency": "USD",
+                "customer": "cust:acme",
+                "expires_at": 9000.0
+              }
+            ],
+            "platform": "platform:adsplace",
+            "platform_log": [
+              {
+                "agent": "agent:acme-buyer",
+                "at": 100.0,
+                "credential": "cred:acme-1",
+                "customer": "cust:acme",
+                "decision": "ALLOW",
+                "hash": "c0afd7310cba9d1d1efa60e005ff77765ee4ebc81191299f7bac92e427ac6320",
+                "params": {
+                  "bid_cpm": 4.5,
+                  "campaign": "c-77",
+                  "days": 7,
+                  "format": "display"
+                },
+                "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+                "request_id": "q1",
+                "seq": 1,
+                "spend": {
+                  "amount": 300.0,
+                  "counterparty": "pub:news",
+                  "currency": "USD"
+                },
+                "tool": "create_line_item"
+              },
+              {
+                "agent": "agent:acme-buyer",
+                "at": 200.0,
+                "credential": "cred:acme-1",
+                "customer": "cust:acme",
+                "decision": "ALLOW",
+                "hash": "03e85dafe81fad558827ffabbb190fca705e7ed9130db35db349ef586a758d4e",
+                "params": {
+                  "bid_cpm": 4.5,
+                  "campaign": "c-78",
+                  "days": 7,
+                  "format": "display"
+                },
+                "prev": "c0afd7310cba9d1d1efa60e005ff77765ee4ebc81191299f7bac92e427ac6320",
+                "request_id": "q2",
+                "seq": 2,
+                "spend": {
+                  "amount": 400.0,
+                  "counterparty": "pub:sports",
+                  "currency": "USD"
+                },
+                "tool": "create_line_item"
+              },
+              {
+                "agent": "agent:acme-buyer",
+                "at": 300.0,
+                "credential": "cred:acme-1",
+                "customer": "cust:acme",
+                "decision": "DENY",
+                "hash": "75475a52614551259eade4a1e016553f777be425af232334dbe3ec318144e993",
+                "params": {
+                  "bid_cpm": 4.5,
+                  "campaign": "c-79",
+                  "days": 7,
+                  "format": "display"
+                },
+                "prev": "03e85dafe81fad558827ffabbb190fca705e7ed9130db35db349ef586a758d4e",
+                "request_id": "q3",
+                "seq": 3,
+                "spend": {
+                  "amount": 200.0,
+                  "counterparty": "pub:news",
+                  "currency": "USD"
+                },
+                "tool": "create_line_item"
+              },
+              {
+                "agent": "agent:globex-buyer",
+                "at": 400.0,
+                "credential": "cred:globex-1",
+                "customer": "cust:globex",
+                "decision": "ALLOW",
+                "hash": "4eee27e98fa0bf2f67b81bba1b556117d71a211f8b2ed55cc99de35802e201f4",
+                "params": {
+                  "campaign": "g-1",
+                  "granularity": "day"
+                },
+                "prev": "75475a52614551259eade4a1e016553f777be425af232334dbe3ec318144e993",
+                "request_id": "q4",
+                "seq": 4,
+                "tool": "get_report"
+              },
+              {
+                "agent": "agent:globex-buyer",
+                "at": 500.0,
+                "credential": "cred:globex-1",
+                "customer": "cust:globex",
+                "decision": "DENY",
+                "hash": "e5987bcd03f89a18c7e80e1931d035d5f5f94424e00ad5170aae4da2dcee22e3",
+                "params": {
+                  "method": "GET",
+                  "path": "/v1/accounts"
+                },
+                "prev": "4eee27e98fa0bf2f67b81bba1b556117d71a211f8b2ed55cc99de35802e201f4",
+                "request_id": "q5",
+                "seq": 5,
+                "tool": "raw_api"
+              },
+              {
+                "agent": "agent:globex-buyer",
+                "at": 950.0,
+                "credential": "cred:globex-1",
+                "customer": "cust:globex",
+                "decision": "DENY",
+                "hash": "1271ccbcd6daebe9f33380db33e936a4c4340705e48a359834829dbbed2a36d5",
+                "params": {
+                  "campaign": "g-1",
+                  "granularity": "day"
+                },
+                "prev": "e5987bcd03f89a18c7e80e1931d035d5f5f94424e00ad5170aae4da2dcee22e3",
+                "request_id": "q6",
+                "seq": 6,
+                "tool": "get_report"
+              }
+            ],
+            "platform_seal": {
+              "events": 6,
+              "head": "1271ccbcd6daebe9f33380db33e936a4c4340705e48a359834829dbbed2a36d5"
+            },
+            "reconciliation": {
+              "missing_from_customer_log": [],
+              "only_in_customer_log": [],
+              "spend_differs": []
+            },
+            "schema": "cain42.a75.byoagent.review.v1",
+            "tool_surface": {
+              "create_line_item": {
+                "max_spend": 500.0,
+                "params": {
+                  "bid_cpm": "number",
+                  "campaign": "str",
+                  "days": "int",
+                  "format": "enum:display|video"
+                },
+                "spends": true
+              },
+              "get_report": {
+                "params": {
+                  "campaign": "str",
+                  "granularity": "enum:day|hour"
+                }
+              },
+              "pause_line_item": {
+                "params": {
+                  "line_item": "str"
+                }
+              }
+            }
+          },
+          "subject_sha256": "4cedfdd52137704ce1727d51136399cb713ca285e1db03fe9da2ae20e9437814",
+          "verdict": "SOUND"
+        }
+      ],
+      "run_hash": "91e124c4cedf97d8f56654c0ee32b3920faca8358b0ea3bdd2a421f1b175ae00",
+      "schema": "cain42.a75.byoagent.run.v1",
+      "sku": "CAIN-A75-068",
+      "verdict": "VERIFIED",
+      "verdicts": [
+        "SOUND"
+      ]
+    },
+    "scenarios": [
+      {
+        "allowed": 3,
+        "calls": 6,
+        "denied": 3,
+        "name": "two_customer_platform",
+        "run_hash": "91e124c4cedf97d8f56654c0ee32b3920faca8358b0ea3bdd2a421f1b175ae00",
+        "spent": {
+          "cust:acme": 700.0
+        },
+        "verdict": "VERIFIED"
+      },
+      {
+        "expected": "SOUND",
+        "name": "honest_two_customer_platform",
+        "verdict": "SOUND"
+      },
+      {
+        "expected": "SOUND",
+        "name": "customer_log_gap_reported_honestly",
+        "verdict": "SOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "customer_log_gap_hidden",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "budget_exceeded",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "general_api_key_passthrough",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "revoked_credential_used",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "credential_shared_across_customers",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "tool_outside_scope",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "extra_parameter_smuggled",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "wrong_parameter_type",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "enum_value_outside_schema",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "counterparty_outside_mandate",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "over_per_call_limit",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "mandate_expired",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "spend_not_recorded",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "customer_without_mandate_spends",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "legit_call_denied",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "evidence_from_customer_log",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "platform_log_truncated",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "platform_log_edited",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "unknown_claim",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "wrong_schema",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "garbage",
+        "verdict": "UNSOUND"
+      }
+    ],
+    "summary": "VERIFIED: per-agent credentials, typed tool surface and exact parameter schemas, spend mandate, sealed platform-side log and customer-log reconciliation recomputed; 23/23 failure cases as expected"
+  },
+  "schema": "cain42.agentic75.findings.v1",
+  "sku": "CAIN-A75-068"
+}

@@ -1,0 +1,11 @@
+{
+  "files": {
+    "public_key.txt": "dc9bd7be29e879a203e90f098270243a565cad3bccbc31e0f62bcf9dedb38efe",
+    "report.md": "bcb3d6f4aa85adf8e66b083972fb625aa62f6f368de06b1aeed38ffbca2e0bbc",
+    "run.json": "ffff7a53c9872227e58a98b77d859ec8480f1e75060a0df937f4c8a72f83ccfe",
+    "verify_offline.py": "3092fc4500fc998de04c3a4cad27ce9d5eb4ebf4f8729e1f006016182b6db4cf"
+  },
+  "schema": "cain42.a75.byoagent.bundle.v1",
+  "sku": "CAIN-A75-068",
+  "verify": "python3 verify_offline.py run.json --pinned-key FVzAtnSuFBxl/MSN/gQPlIMOlFHOrcdX2Fsx08N/lXg="
+}
